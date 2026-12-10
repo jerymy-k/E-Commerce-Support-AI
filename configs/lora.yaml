@@ -1,0 +1,28 @@
+# LoRA: frozen base model in bf16 + trainable low-rank adapters on the attention layers.
+run_name: lora
+method: lora
+
+# Same stratified subset for LoRA and QLoRA (seed 42) so the comparison is fair.
+# Set both to null to use the full train / validation splits.
+train_samples: 6000
+eval_samples: 800
+max_length: 512          # covers >99% of conversations (notebook 01, section 8.4)
+
+lora_r: 16
+lora_alpha: 32           # scaling = alpha / r = 2
+lora_dropout: 0.05
+target_modules: [q_proj, k_proj, v_proj, o_proj]
+
+num_train_epochs: 10     # upper bound; early stopping usually ends earlier
+learning_rate: 2.0e-4
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 16
+gradient_accumulation_steps: 2   # effective batch size 16
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+optim: adamw_torch_fused
+gradient_checkpointing: true
+logging_steps: 20
+
+early_stopping_patience: 2
+early_stopping_threshold: 0.0
