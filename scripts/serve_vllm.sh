@@ -19,7 +19,10 @@ VENV="${VENV:-.venv-vllm}"
 
 if [ ! -x "$VENV/bin/vllm" ]; then
   echo "Creating $VENV and installing vLLM (first run only, a few minutes)..."
-  python -m venv "$VENV"
+  # PYTHON can point to a specific interpreter (the notebook passes sys.executable):
+  # from a Jupyter kernel, `python` is not always on the PATH.
+  PY="${PYTHON:-$(command -v python3 || command -v python)}"
+  "$PY" -m venv "$VENV"
   "$VENV/bin/pip" install -q --upgrade pip
   "$VENV/bin/pip" install -q vllm
 fi
