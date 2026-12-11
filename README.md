@@ -19,6 +19,18 @@ Evaluation on 200 held-out test conversations (stratified by intent), greedy dec
 - **Final model: LoRA**, merged and served with vLLM. The full justification is in [notebook 05](notebooks/05_evaluation.ipynb).
 - Both runs used early stopping (patience 2) and stopped after 7 of 10 epochs, keeping epoch 5.
 
+### Serving with vLLM
+
+64 test prompts at once, merged LoRA model, one RTX 5080:
+
+| Serving mode | Time for 64 answers | Throughput | Mean latency |
+|---|---:|---:|---:|
+| Transformers, one request at a time | 172.5 s | 44 tokens/s | 2.70 s |
+| Transformers, batches of 16 | 25.2 s | 299 tokens/s | – |
+| **vLLM, 64 concurrent requests** | **1.7 s** | **4,603 tokens/s (×104)** | **0.97 s** |
+
+The first token arrives after 20 ms with streaming. Details are in [notebook 06](notebooks/06_vllm_deployment.ipynb).
+
 Training ran on one RTX 5080 (16 GB), on a stratified subset of 6,000 training conversations (800 for validation) shared by both methods.
 
 ## Project structure
