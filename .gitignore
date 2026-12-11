@@ -15,3 +15,5 @@ outputs/
 .ipynb_checkpoints/
 results.zip
 .venv-vllm/
+final_results.zip
+vllm_results.zip
