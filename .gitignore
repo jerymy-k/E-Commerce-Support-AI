@@ -13,3 +13,4 @@ wheels/
 data/
 outputs/
 .ipynb_checkpoints/
+results.zip
